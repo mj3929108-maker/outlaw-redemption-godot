@@ -1,0 +1,79 @@
+[gd_scene load_steps=3 format=3 uid="uid://omnihud4"]
+
+[ext_resource type="Script" path="res://scripts/hud_state_controller.gd" id="1_hud_ctrl"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_btn"]
+radius = 44.0
+
+[node name="HUD" type="CanvasLayer"]
+layer = 10
+script = ExtResource("1_hud_ctrl")
+is_vehicle_game = true
+has_weapons = false
+
+[node name="SafeMargin" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+
+[node name="TitleLabel" type="Label" parent="SafeMargin"]
+layout_mode = 0
+offset_left = 24.0
+offset_top = 18.0
+offset_right = 360.0
+offset_bottom = 54.0
+text = "خلاص الخارجين عن القانون"
+
+[node name="StatusLabel" type="Label" parent="SafeMargin"]
+layout_mode = 0
+offset_left = 24.0
+offset_top = 52.0
+offset_right = 360.0
+offset_bottom = 82.0
+text = "FPS: 60 | Landscape"
+
+[node name="ControlsRoot" type="Node2D" parent="."]
+
+[node name="MoveForwardBtn" type="TouchScreenButton" parent="ControlsRoot"]
+position = Vector2(120, 460)
+scale = Vector2(1.00, 1.00)
+action = "move_forward"
+visibility_mode = 1
+shape = SubResource("CircleShape2D_btn")
+
+[node name="MoveBackBtn" type="TouchScreenButton" parent="ControlsRoot"]
+position = Vector2(120, 600)
+scale = Vector2(1.00, 1.00)
+action = "move_back"
+visibility_mode = 1
+shape = SubResource("CircleShape2D_btn")
+
+[node name="MoveLeftBtn" type="TouchScreenButton" parent="ControlsRoot"]
+position = Vector2(48, 530)
+scale = Vector2(1.00, 1.00)
+action = "move_left"
+visibility_mode = 1
+shape = SubResource("CircleShape2D_btn")
+
+[node name="MoveRightBtn" type="TouchScreenButton" parent="ControlsRoot"]
+position = Vector2(192, 530)
+scale = Vector2(1.00, 1.00)
+action = "move_right"
+visibility_mode = 1
+shape = SubResource("CircleShape2D_btn")
+
+[node name="JumpBtn" type="TouchScreenButton" parent="ControlsRoot"]
+position = Vector2(1030, 570)
+scale = Vector2(1.00, 1.00)
+action = "jump"
+visibility_mode = 1
+shape = SubResource("CircleShape2D_btn")
+
+[node name="CrouchBtn" type="TouchScreenButton" parent="ControlsRoot"]
+position = Vector2(1030, 450)
+scale = Vector2(0.85, 0.85)
+action = "crouch"
+visibility_mode = 1
+shape = SubResource("CircleShape2D_btn")

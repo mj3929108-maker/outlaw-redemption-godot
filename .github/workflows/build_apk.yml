@@ -1,0 +1,264 @@
+name: Build Android APK
+
+on:
+  push:
+    branches: [ "main" ]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  export-android:
+    name: Export Signed Native APK
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Download GLB Models from Manifest
+        env:
+          SKETCHFAB_API_TOKEN: ${{ secrets.SKETCHFAB_API_TOKEN }}
+        run: |
+          mkdir -p assets/models
+          if [ -f scripts/fetch_assets_ci.py ] && command -v python3 >/dev/null 2>&1; then
+            python3 scripts/fetch_assets_ci.py
+          fi
+          if [ -f scripts/fetch_control_icons.py ] && command -v python3 >/dev/null 2>&1; then
+            python3 scripts/fetch_control_icons.py || true
+          elif command -v python3 >/dev/null 2>&1; then
+            python3 - <<'PY'
+          import json, os, shutil, urllib.request
+          from pathlib import Path
+          manifest = Path("assets_manifest.json")
+          if not manifest.exists():
+              manifest = Path("assets/ASSET_MANIFEST.json")
+          if manifest.exists():
+              raw_data = json.loads(manifest.read_text(encoding="utf-8", errors="ignore"))
+              items = raw_data if isinstance(raw_data, list) else raw_data.get("assets", [])
+              token = os.environ.get("SKETCHFAB_API_TOKEN", "").strip()
+              for item in items:
+                  if not isinstance(item, dict):
+                      continue
+                  res_path = str(item.get("path") or item.get("localPath") or item.get("targetResPath") or "")
+                  if res_path.startswith("res://"):
+                      res_path = res_path[len("res://"):]
+                  if not res_path.startswith("assets/") or ".." in res_path:
+                      continue
+                  out = Path(res_path)
+                  out.parent.mkdir(parents=True, exist_ok=True)
+                  dl_url = item.get("url") or item.get("downloadUrl") or ""
+                  if isinstance(dl_url, str) and dl_url.startswith("https://"):
+                      try:
+                          req = urllib.request.Request(dl_url, headers={"User-Agent": "OmniGame-CI/1.0"})
+                          with urllib.request.urlopen(req, timeout=120) as resp, open(out, "wb") as f:
+                              shutil.copyfileobj(resp, f, length=1024 * 1024)
+                          print(f"Downloaded {out} ({out.stat().st_size} bytes)")
+                          continue
+                      except Exception as exc:
+                          print(f"Skip direct URL {out}: {exc}")
+                  uid = str(item.get("uid", "")).strip()
+                  if token and uid and item.get("source") == "sketchfab":
+                      try:
+                          api_req = urllib.request.Request(
+                              f"https://api.sketchfab.com/v3/models/{uid}/download",
+                              headers={"Authorization": f"Token {token}", "User-Agent": "OmniGame-CI/1.0"},
+                          )
+                          with urllib.request.urlopen(api_req, timeout=30) as r:
+                              glb_url = (json.loads(r.read().decode("utf-8")).get("glb") or {}).get("url")
+                          if glb_url and glb_url.startswith("https://"):
+                              with urllib.request.urlopen(glb_url, timeout=120) as resp, open(out, "wb") as f:
+                                  shutil.copyfileobj(resp, f, length=1024 * 1024)
+                              print(f"Downloaded {out} via Sketchfab API")
+                      except Exception as exc:
+                          print(f"Skip Sketchfab {uid}: {exc}")
+          PY
+          fi
+          if command -v python3 >/dev/null 2>&1; then
+            python3 - <<'PY'
+          import json, os, re
+          from pathlib import Path
+          MIN_BYTES = 50 * 1024
+          removed = 0
+          verified = []
+          total_bytes = 0
+          for root, _, files in os.walk("assets"):
+              for fn in sorted(files):
+                  if fn.lower().endswith(".glb"):
+                      p = os.path.join(root, fn)
+                      try:
+                          sz = os.path.getsize(p)
+                          with open(p, "rb") as f:
+                              magic = f.read(4)
+                          if sz < MIN_BYTES or magic != b"glTF":
+                              os.remove(p)
+                              removed += 1
+                          else:
+                              total_bytes += sz
+                              rel = p.replace("\\", "/")
+                              verified.append({"resPath": f"res://{rel}", "sizeBytes": sz, "name": fn})
+                      except Exception:
+                          pass
+          Path("assets/models_index.json").write_text(
+              json.dumps({"totalModels": len(verified), "totalBytes": total_bytes, "models": verified}, indent=2),
+              encoding="utf-8",
+          )
+          for root, _, files in os.walk("."):
+              if ".godot" in root or ".git" in root:
+                  continue
+              for fn in files:
+                  if not fn.endswith(".tscn"):
+                      continue
+                  p = Path(root) / fn
+                  text = p.read_text(encoding="utf-8", errors="ignore")
+                  dead_ids = []
+                  ext_pat = re.compile(r'^\[ext_resource\s+type="PackedScene"\s+path="(res://assets/[^"]+\.glb)"\s+id="([^"]+)"\]\s*$', re.M)
+                  for m in ext_pat.finditer(text):
+                      rel = m.group(1).replace("res://", "")
+                      if not os.path.isfile(rel) or os.path.getsize(rel) < MIN_BYTES:
+                          dead_ids.append((m.group(0), m.group(2), rel))
+                  if dead_ids:
+                      for line, eid, _ in dead_ids:
+                          text = text.replace(line + "\n", "").replace(line, "")
+                          node_pat = re.compile(r'\[node\s+[^\]]*instance=ExtResource\("' + re.escape(eid) + r'"\)[^\]]*\](?:\n(?!\[).*)*', re.M)
+                          text = node_pat.sub("", text)
+                      p.write_text(re.sub(r'\n{3,}', '\n\n', text), encoding="utf-8")
+          print(f"Verified GLBs: {len(verified)} files, {total_bytes / (1024 * 1024):.2f} MB (quarantined={removed})")
+          PY
+          fi
+          echo "=== Downloaded GLB Models in assets/models/ ==="
+          ls -lh assets/models/ || true
+          find assets -type f -name "*.glb" -exec ls -lh {} + || true
+
+      - name: Setup JDK 17
+        uses: actions/setup-java@v4
+        with:
+          java-version: '17'
+          distribution: 'temurin'
+
+      - name: Generate Valid Icon PNG & Debug Keystore
+        env:
+          KEYSTORE_BASE64: ${{ secrets.GODOT_ANDROID_KEYSTORE_RELEASE_BASE64 }}
+        run: |
+          python3 - <<'PY'
+          import os, struct, zlib
+          png_sig = b"\x89PNG\r\n\x1a\n"
+          def make_png(w, h):
+              raw = b"".join(b"\x00" + b"\x1e\x90\xff\xff" * w for _ in range(h))
+              def chunk(t, d):
+                  return struct.pack("!I", len(d)) + t + d + struct.pack("!I", zlib.crc32(t + d) & 0xffffffff)
+              return png_sig + chunk(b"IHDR", struct.pack("!IIBBBBB", w, h, 8, 6, 0, 0, 0)) + chunk(b"IDAT", zlib.compress(raw)) + chunk(b"IEND", b"")
+          need_icon = True
+          if os.path.exists("icon.png"):
+              try:
+                  need_icon = os.path.getsize("icon.png") < 512 or open("icon.png", "rb").read(8) != png_sig
+              except Exception:
+                  need_icon = True
+          if need_icon:
+              open("icon.png", "wb").write(make_png(512, 512))
+              print("Generated valid 512x512 icon.png")
+          PY
+          if [ -n "$KEYSTORE_BASE64" ]; then
+            echo "$KEYSTORE_BASE64" | base64 --decode > debug.keystore
+          elif [ ! -f debug.keystore ]; then
+            keytool -keyalg RSA -keysize 2048 -genkeypair -alias androiddebugkey -keypass android -keystore debug.keystore -storepass android -dname "CN=Android Debug,O=Android,C=US" -validity 9999
+          fi
+          mkdir -p build/android
+
+      - name: Import GLB Models in Godot 4.3
+        run: |
+          mkdir -p /tmp/godot_import
+          curl -fSL "https://github.com/godotengine/godot/releases/download/4.3-stable/Godot_v4.3-stable_linux.x86_64.zip" -o /tmp/godot_import/godot.zip
+          unzip -q -o /tmp/godot_import/godot.zip -d /tmp/godot_import
+          GODOT_BIN=$(find /tmp/godot_import -maxdepth 2 -type f -name "Godot*linux*" | head -n 1)
+          chmod +x "$GODOT_BIN"
+          ls -lh assets/models/ || true
+          "$GODOT_BIN" --headless --import --quit || true
+          "$GODOT_BIN" --headless --import --quit || true
+          ls -la .godot/imported | head -n 30 || true
+          rm -rf /tmp/godot_import
+
+      - name: Export Godot 4.3 Android APK
+        id: export
+        uses: firebelley/godot-export@v5.2.0
+        with:
+          godot_executable_download_url: https://github.com/godotengine/godot/releases/download/4.3-stable/Godot_v4.3-stable_linux.x86_64.zip
+          godot_export_templates_download_url: https://github.com/godotengine/godot/releases/download/4.3-stable/Godot_v4.3-stable_export_templates.tpz
+          relative_project_path: ./
+          presets_to_export: Android
+          relative_export_path: build/android
+          use_preset_export_path: false
+          archive_output: false
+
+      - name: Verify Exported APK Output
+        run: |
+          mkdir -p build/android
+          EXPORT_DIR="${{ steps.export.outputs.build_directory }}"
+          FOUND_APK=""
+          if [ -n "$EXPORT_DIR" ] && [ -d "$EXPORT_DIR" ]; then
+            FOUND_APK=$(find "$EXPORT_DIR" -type f -name "*.apk" 2>/dev/null | grep -vE "android-sdk|export_templates|/android_(debug|release)\.apk$" | head -n 1 || true)
+          fi
+          if [ -z "$FOUND_APK" ]; then
+            FOUND_APK=$(find . -maxdepth 4 -type f -name "*.apk" ! -path "./.git/*" 2>/dev/null | grep -vE "android-sdk|export_templates|/android_(debug|release)\.apk$" | head -n 1 || true)
+          fi
+          if [ -z "$FOUND_APK" ]; then
+            FOUND_APK=$(find / -name "*.apk" 2>/dev/null | grep -v "android-sdk" | grep -v "export_templates" | grep -vE "/android_(debug|release)\.apk$" | head -n 1 || true)
+          fi
+          if [ -z "$FOUND_APK" ]; then
+            echo "ERROR: No APK generated anywhere"
+            exit 1
+          fi
+          echo "Found exported APK: $FOUND_APK"
+          if [ "$FOUND_APK" != "build/android/game.apk" ] && [ "$FOUND_APK" != "./build/android/game.apk" ] && [ "$FOUND_APK" != "$PWD/build/android/game.apk" ]; then
+            mv -f "$FOUND_APK" build/android/game.apk
+          fi
+          find build/android -maxdepth 1 -type f -name "*.apk" ! -name "game.apk" -delete || true
+          ls -lh build/android/game.apk
+
+      - name: Upload APK Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: game-apk
+          path: build/android/game.apk
+          retention-days: 30
+
+      - name: Extract Release Version Tag From export_presets.cfg
+        id: release_meta
+        run: |
+          if command -v python3 >/dev/null 2>&1; then
+            python3 - <<'PY'
+          import os, re
+          tag_val = f"v1.0.{os.environ.get('GITHUB_RUN_NUMBER', '1')}"
+          code_val = "1"
+          if os.path.isfile("export_presets.cfg"):
+              t = open("export_presets.cfg", "r", encoding="utf-8", errors="ignore").read()
+              m_name = re.search(r'^version/name="([^"]+)"', t, re.M)
+              m_code = re.search(r'^version/code=(\d+)', t, re.M)
+              if m_name:
+                  tag_val = "v" + m_name.group(1).strip().lstrip("vV")
+              if m_code:
+                  code_val = m_code.group(1).strip()
+          out_path = os.environ.get("GITHUB_OUTPUT")
+          if out_path:
+              with open(out_path, "a", encoding="utf-8") as f:
+                  f.write(f"tag_name={tag_val}\n")
+                  f.write(f"version_code={code_val}\n")
+          print(f"Publishing GitHub Release tag={tag_val} (versionCode={code_val})")
+          PY
+          else
+            echo "tag_name=v1.0.${GITHUB_RUN_NUMBER}" >> $GITHUB_OUTPUT
+            echo "version_code=1" >> $GITHUB_OUTPUT
+          fi
+
+      - name: Publish Direct Download APK to GitHub Releases
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ steps.release_meta.outputs.tag_name }}
+          name: "OutlawRedemptionGodot APK ${{ steps.release_meta.outputs.tag_name }} (build ${{ steps.release_meta.outputs.version_code }})"
+          body: "Signed Android APK ${{ steps.release_meta.outputs.tag_name }} (versionCode ${{ steps.release_meta.outputs.version_code }}) built by Godot 4.3 + firebelley/godot-export@v5.2.0 (OmniGame AI Engine Studio)."
+          make_latest: "true"
+          overwrite_files: "true"
+          fail_on_unmatched_files: true
+          files: build/android/game.apk
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

@@ -1,0 +1,81 @@
+[gd_scene load_steps=4 format=3 uid="uid://omniplayer4"]
+
+[ext_resource type="Script" path="res://scripts/player_controller.gd" id="1_ctrl"]
+[ext_resource type="Script" path="res://scripts/skeleton_ik_holster.gd" id="2_ik"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_body"]
+radius = 0.38
+height = 1.78
+
+[node name="Player" type="CharacterBody3D"]
+collision_layer = 2
+collision_mask = 5
+script = ExtResource("1_ctrl")
+move_speed = 4.50
+sprint_speed = 7.50
+gravity = 9.81
+enable_weapons = false
+enable_prayer_anims = false
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.89, 0)
+shape = SubResource("CapsuleShape3D_body")
+
+[node name="VisualRig" type="Node3D" parent="."]
+
+[node name="HeroGlbAnchor" type="Node3D" parent="VisualRig"]
+metadata/expected_asset_glb = "res://assets/models/player_hero.glb"
+metadata/anti_cube_protocol = true
+
+[node name="Skeleton3D" type="Skeleton3D" parent="VisualRig"]
+
+[node name="LeftFootIK" type="SkeletonIK3D" parent="VisualRig/Skeleton3D"]
+process_priority = 1
+interpolation = 0.92
+max_iterations = 4
+use_magnet = true
+target_node = NodePath("../../../IKTargets/LeftFootTarget")
+
+[node name="RightFootIK" type="SkeletonIK3D" parent="VisualRig/Skeleton3D"]
+process_priority = 1
+interpolation = 0.92
+max_iterations = 4
+use_magnet = true
+target_node = NodePath("../../../IKTargets/RightFootTarget")
+
+[node name="HolsterPrimaryBack" type="BoneAttachment3D" parent="VisualRig/Skeleton3D"]
+transform = Transform3D(1.000, 0, 0, 0, 1.000, 0, 0, 0, 1.000, -0.080, 0.240, 0.210)
+bone_name = "Spine2"
+
+[node name="HolsterSecondaryBack" type="BoneAttachment3D" parent="VisualRig/Skeleton3D"]
+transform = Transform3D(0.950, 0, 0, 0, 0.950, 0, 0, 0, 0.950, 0.110, 0.220, 0.210)
+bone_name = "Spine2"
+
+[node name="HolsterSidearmHip" type="BoneAttachment3D" parent="VisualRig/Skeleton3D"]
+transform = Transform3D(0.880, 0, 0, 0, 0.880, 0, 0, 0, 0.880, 0.240, -0.060, 0.040)
+bone_name = "Hips"
+
+[node name="RightHandWeaponMount" type="BoneAttachment3D" parent="VisualRig/Skeleton3D"]
+transform = Transform3D(1.000, 0, 0, 0, 1.000, 0, 0, 0, 1.000, 0.020, -0.030, -0.220)
+bone_name = "RightHand"
+
+[node name="SkeletonIKHolsterController" type="Node3D" parent="."]
+script = ExtResource("2_ik")
+
+[node name="IKTargets" type="Node3D" parent="."]
+
+[node name="LeftFootTarget" type="Marker3D" parent="IKTargets"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.18, 0, 0)
+
+[node name="RightFootTarget" type="Marker3D" parent="IKTargets"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.18, 0, 0)
+
+[node name="CameraPivot" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.55, 0)
+
+[node name="SpringArm3D" type="SpringArm3D" parent="CameraPivot"]
+spring_length = 4.2
+
+[node name="Camera3D" type="Camera3D" parent="CameraPivot/SpringArm3D"]
+current = true
+fov = 72.0

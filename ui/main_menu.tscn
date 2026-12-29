@@ -1,0 +1,405 @@
+[gd_scene load_steps=8 format=3 uid="uid://omnimainmenu4"]
+
+[ext_resource type="Script" path="res://scripts/main_menu_controller.gd" id="1_menu"]
+[ext_resource type="PackedScene" path="res://assets/models/player.glb" id="2_preview_glb"]
+
+[sub_resource type="Environment" id="Env_menu"]
+background_mode = 1
+background_color = Color(0.102, 0.071, 0.043, 1)
+ambient_light_source = 2
+ambient_light_color = Color(0.55, 0.62, 0.72, 1)
+ambient_light_energy = 0.65
+tonemap_mode = 3
+fog_enabled = true
+fog_light_color = Color(0.102, 0.071, 0.043, 1)
+fog_density = 0.008
+
+[sub_resource type="StandardMaterial3D" id="Mat_floor"]
+albedo_color = Color(0.239, 0.169, 0.122, 1)
+metallic = 0.25
+roughness = 0.78
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_floor"]
+size = Vector2(90, 90)
+
+[sub_resource type="StandardMaterial3D" id="Mat_stage"]
+albedo_color = Color(0.545, 0.271, 0.075, 1)
+metallic = 0.8
+roughness = 0.25
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_turntable"]
+top_radius = 1.9
+bottom_radius = 2.15
+height = 0.18
+radial_segments = 48
+
+[node name="MainMenu" type="Node3D"]
+script = ExtResource("1_menu")
+showcase_mode = "character_arsenal"
+menu_style_id = "tactical_action_hub"
+map_mode = "open_world"
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Env_menu")
+
+[node name="ShowroomFloor" type="MeshInstance3D" parent="."]
+material_override = SubResource("Mat_floor")
+mesh = SubResource("PlaneMesh_floor")
+
+[node name="TurntableStage" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.09, 0)
+material_override = SubResource("Mat_stage")
+mesh = SubResource("CylinderMesh_turntable")
+
+[node name="ShowcaseAnchor" type="Node3D" parent="TurntableStage"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1, 0)
+
+[node name="InitialShowcaseGLB" parent="TurntableStage/ShowcaseAnchor" instance=ExtResource("2_preview_glb")]
+
+[node name="KeySpotLight" type="SpotLight3D" parent="."]
+transform = Transform3D(0.866, -0.353, 0.353, 0, 0.707, 0.707, -0.5, -0.612, 0.612, 4.5, 6.2, 5.2)
+light_color = Color(1, 0.96, 0.88, 1)
+light_energy = 2.2
+shadow_enabled = true
+spot_range = 24.0
+spot_angle = 42.0
+
+[node name="RimSpotLight" type="SpotLight3D" parent="."]
+transform = Transform3D(-0.866, 0.25, -0.433, 0, 0.866, 0.5, 0.5, 0.433, -0.75, -5.0, 4.8, -5.5)
+light_color = Color(1.000, 0.843, 0.000, 1)
+light_energy = 2.6
+spot_range = 22.0
+spot_angle = 46.0
+
+[node name="FillLight" type="DirectionalLight3D" parent="."]
+transform = Transform3D(0.9, -0.25, 0.35, 0, 0.82, 0.57, -0.43, -0.51, 0.74, 0, 8, 0)
+light_energy = 0.72
+
+[node name="Camera3D" type="Camera3D" parent="."]
+transform = Transform3D(0.94, -0.07, 0.33, 0, 0.98, 0.2, -0.34, -0.19, 0.92, 1.8, 1.9, 4.9)
+current = true
+fov = 52.0
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+
+[node name="Root" type="Control" parent="CanvasLayer"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="TopHeader" type="PanelContainer" parent="CanvasLayer/Root"]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_left = 24.0
+offset_top = 20.0
+offset_right = -24.0
+offset_bottom = 112.0
+grow_horizontal = 2
+
+[node name="VBox" type="VBoxContainer" parent="CanvasLayer/Root/TopHeader"]
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="TitleLabel" type="Label" parent="CanvasLayer/Root/TopHeader/VBox"]
+layout_mode = 2
+text = "خلاص الخارجين عن القانون"
+theme_override_colors/font_color = Color(0.957, 0.894, 0.737, 1)
+theme_override_font_sizes/font_size = 28
+
+[node name="TaglineLabel" type="Label" parent="CanvasLayer/Root/TopHeader/VBox"]
+layout_mode = 2
+text = "في أرض بلا قانون، الحصان هو صديقك الوحيد"
+theme_override_colors/font_color = Color(0.545, 0.271, 0.075, 1)
+theme_override_font_sizes/font_size = 15
+
+[node name="TabsLabel" type="Label" parent="CanvasLayer/Root/TopHeader/VBox"]
+layout_mode = 2
+text = "المعسكر  •  الإسطبل  •  الخريطة"
+theme_override_colors/font_color = Color(1.000, 0.843, 0.000, 1)
+theme_override_font_sizes/font_size = 13
+
+[node name="MapSelectorGrid" type="GridContainer" parent="CanvasLayer/Root"]
+visible = false
+layout_mode = 1
+anchors_preset = 14
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = 28.0
+offset_top = -120.0
+offset_right = -28.0
+offset_bottom = 70.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/h_separation = 12
+theme_override_constants/v_separation = 12
+columns = 2
+
+[node name="MapCard_0" type="PanelContainer" parent="CanvasLayer/Root/MapSelectorGrid"]
+layout_mode = 2
+size_flags_horizontal = 3
+custom_minimum_size = Vector2(180, 96)
+
+[node name="CardVBox" type="VBoxContainer" parent="CanvasLayer/Root/MapSelectorGrid/MapCard_0"]
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="Banner" type="ColorRect" parent="CanvasLayer/Root/MapSelectorGrid/MapCard_0/CardVBox"]
+custom_minimum_size = Vector2(0, 12)
+layout_mode = 2
+color = Color(0.961, 0.620, 0.043, 1)
+
+[node name="MapTitle" type="Label" parent="CanvasLayer/Root/MapSelectorGrid/MapCard_0/CardVBox"]
+layout_mode = 2
+text = "قمم كولتر الثلجية"
+theme_override_colors/font_color = Color(0.957, 0.894, 0.737, 1)
+theme_override_font_sizes/font_size = 15
+
+[node name="BiomeSub" type="Label" parent="CanvasLayer/Root/MapSelectorGrid/MapCard_0/CardVBox"]
+layout_mode = 2
+text = "المخيم المهجور"
+theme_override_colors/font_color = Color(1.000, 0.843, 0.000, 1)
+theme_override_font_sizes/font_size = 12
+
+[node name="SelectMapCardBtn" type="Button" parent="CanvasLayer/Root/MapSelectorGrid/MapCard_0/CardVBox"]
+layout_mode = 2
+text = "اختيار هذه المرحلة"
+metadata/card_index = 0
+
+[node name="MapCard_1" type="PanelContainer" parent="CanvasLayer/Root/MapSelectorGrid"]
+layout_mode = 2
+size_flags_horizontal = 3
+custom_minimum_size = Vector2(180, 96)
+
+[node name="CardVBox" type="VBoxContainer" parent="CanvasLayer/Root/MapSelectorGrid/MapCard_1"]
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="Banner" type="ColorRect" parent="CanvasLayer/Root/MapSelectorGrid/MapCard_1/CardVBox"]
+custom_minimum_size = Vector2(0, 12)
+layout_mode = 2
+color = Color(0.133, 0.773, 0.369, 1)
+
+[node name="MapTitle" type="Label" parent="CanvasLayer/Root/MapSelectorGrid/MapCard_1/CardVBox"]
+layout_mode = 2
+text = "سهول الهارتلاندز"
+theme_override_colors/font_color = Color(0.957, 0.894, 0.737, 1)
+theme_override_font_sizes/font_size = 15
+
+[node name="BiomeSub" type="Label" parent="CanvasLayer/Root/MapSelectorGrid/MapCard_1/CardVBox"]
+layout_mode = 2
+text = "مزرعة المواشي الكبرى"
+theme_override_colors/font_color = Color(1.000, 0.843, 0.000, 1)
+theme_override_font_sizes/font_size = 12
+
+[node name="SelectMapCardBtn" type="Button" parent="CanvasLayer/Root/MapSelectorGrid/MapCard_1/CardVBox"]
+layout_mode = 2
+text = "اختيار هذه المرحلة"
+metadata/card_index = 1
+
+[node name="MapCard_2" type="PanelContainer" parent="CanvasLayer/Root/MapSelectorGrid"]
+layout_mode = 2
+size_flags_horizontal = 3
+custom_minimum_size = Vector2(180, 96)
+
+[node name="CardVBox" type="VBoxContainer" parent="CanvasLayer/Root/MapSelectorGrid/MapCard_2"]
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="Banner" type="ColorRect" parent="CanvasLayer/Root/MapSelectorGrid/MapCard_2/CardVBox"]
+custom_minimum_size = Vector2(0, 12)
+layout_mode = 2
+color = Color(0.937, 0.267, 0.267, 1)
+
+[node name="MapTitle" type="Label" parent="CanvasLayer/Root/MapSelectorGrid/MapCard_2/CardVBox"]
+layout_mode = 2
+text = "مدينة سانت دينيس"
+theme_override_colors/font_color = Color(0.957, 0.894, 0.737, 1)
+theme_override_font_sizes/font_size = 15
+
+[node name="BiomeSub" type="Label" parent="CanvasLayer/Root/MapSelectorGrid/MapCard_2/CardVBox"]
+layout_mode = 2
+text = "المصنع المركزي"
+theme_override_colors/font_color = Color(1.000, 0.843, 0.000, 1)
+theme_override_font_sizes/font_size = 12
+
+[node name="SelectMapCardBtn" type="Button" parent="CanvasLayer/Root/MapSelectorGrid/MapCard_2/CardVBox"]
+layout_mode = 2
+text = "اختيار هذه المرحلة"
+metadata/card_index = 2
+
+[node name="MapCard_3" type="PanelContainer" parent="CanvasLayer/Root/MapSelectorGrid"]
+layout_mode = 2
+size_flags_horizontal = 3
+custom_minimum_size = Vector2(180, 96)
+
+[node name="CardVBox" type="VBoxContainer" parent="CanvasLayer/Root/MapSelectorGrid/MapCard_3"]
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="Banner" type="ColorRect" parent="CanvasLayer/Root/MapSelectorGrid/MapCard_3/CardVBox"]
+custom_minimum_size = Vector2(0, 12)
+layout_mode = 2
+color = Color(0.937, 0.267, 0.267, 1)
+
+[node name="MapTitle" type="Label" parent="CanvasLayer/Root/MapSelectorGrid/MapCard_3/CardVBox"]
+layout_mode = 2
+text = "مستنقعات النهر"
+theme_override_colors/font_color = Color(0.957, 0.894, 0.737, 1)
+theme_override_font_sizes/font_size = 15
+
+[node name="BiomeSub" type="Label" parent="CanvasLayer/Root/MapSelectorGrid/MapCard_3/CardVBox"]
+layout_mode = 2
+text = "منزل الصياد المسكون"
+theme_override_colors/font_color = Color(1.000, 0.843, 0.000, 1)
+theme_override_font_sizes/font_size = 12
+
+[node name="SelectMapCardBtn" type="Button" parent="CanvasLayer/Root/MapSelectorGrid/MapCard_3/CardVBox"]
+layout_mode = 2
+text = "اختيار هذه المرحلة"
+metadata/card_index = 3
+
+[node name="BottomPanel" type="PanelContainer" parent="CanvasLayer/Root"]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 24.0
+offset_top = -256.0
+offset_right = -24.0
+offset_bottom = -20.0
+grow_horizontal = 2
+grow_vertical = 0
+
+[node name="VBox" type="VBoxContainer" parent="CanvasLayer/Root/BottomPanel"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="SelectionRow" type="HBoxContainer" parent="CanvasLayer/Root/BottomPanel/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="PrevPrimaryBtn" type="Button" parent="CanvasLayer/Root/BottomPanel/VBox/SelectionRow"]
+custom_minimum_size = Vector2(120, 42)
+layout_mode = 2
+text = "◀ السابق"
+
+[node name="PrimaryNameLabel" type="Label" parent="CanvasLayer/Root/BottomPanel/VBox/SelectionRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+horizontal_alignment = 1
+text = "Arthur Morgan — RDR2 3D Character"
+theme_override_colors/font_color = Color(0.957, 0.894, 0.737, 1)
+theme_override_font_sizes/font_size = 16
+
+[node name="NextPrimaryBtn" type="Button" parent="CanvasLayer/Root/BottomPanel/VBox/SelectionRow"]
+custom_minimum_size = Vector2(120, 42)
+layout_mode = 2
+text = "التالي ▶"
+
+[node name="OpenWorldRegionRow" type="HBoxContainer" parent="CanvasLayer/Root/BottomPanel/VBox"]
+visible = true
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="RegionBtn_0" type="Button" parent="CanvasLayer/Root/BottomPanel/VBox/OpenWorldRegionRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+custom_minimum_size = Vector2(0, 38)
+text = "📍 الجبال الثلجية"
+metadata/region_index = 0
+
+[node name="RegionBtn_1" type="Button" parent="CanvasLayer/Root/BottomPanel/VBox/OpenWorldRegionRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+custom_minimum_size = Vector2(0, 38)
+text = "📍 السهول الخضراء"
+metadata/region_index = 1
+
+[node name="RegionBtn_2" type="Button" parent="CanvasLayer/Root/BottomPanel/VBox/OpenWorldRegionRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+custom_minimum_size = Vector2(0, 38)
+text = "📍 المستنقعات"
+metadata/region_index = 2
+
+[node name="RegionBtn_3" type="Button" parent="CanvasLayer/Root/BottomPanel/VBox/OpenWorldRegionRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+custom_minimum_size = Vector2(0, 38)
+text = "📍 الصحراء"
+metadata/region_index = 3
+
+[node name="MapWeaponRow" type="HBoxContainer" parent="CanvasLayer/Root/BottomPanel/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="SwitchMapBtn" type="Button" parent="CanvasLayer/Root/BottomPanel/VBox/MapWeaponRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+custom_minimum_size = Vector2(0, 40)
+text = "📍 منطقة البداية: الجبال الثلجية"
+
+[node name="SwitchWeaponBtn" type="Button" parent="CanvasLayer/Root/BottomPanel/VBox/MapWeaponRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+custom_minimum_size = Vector2(0, 40)
+text = "⚔️ السلاح: رئيسي"
+
+[node name="PaintRow" type="HBoxContainer" parent="CanvasLayer/Root/BottomPanel/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 8
+visible = true
+
+[node name="PaintBtn_0" type="Button" parent="CanvasLayer/Root/BottomPanel/VBox/PaintRow"]
+custom_minimum_size = Vector2(44, 36)
+layout_mode = 2
+text = " "
+modulate = Color(0.545, 0.271, 0.075, 1)
+metadata/paint_hex = "#8b4513"
+
+[node name="PaintBtn_1" type="Button" parent="CanvasLayer/Root/BottomPanel/VBox/PaintRow"]
+custom_minimum_size = Vector2(44, 36)
+layout_mode = 2
+text = " "
+modulate = Color(0.169, 0.114, 0.055, 1)
+metadata/paint_hex = "#2b1d0e"
+
+[node name="PaintBtn_2" type="Button" parent="CanvasLayer/Root/BottomPanel/VBox/PaintRow"]
+custom_minimum_size = Vector2(44, 36)
+layout_mode = 2
+text = " "
+modulate = Color(0.365, 0.251, 0.216, 1)
+metadata/paint_hex = "#5d4037"
+
+[node name="PaintBtn_3" type="Button" parent="CanvasLayer/Root/BottomPanel/VBox/PaintRow"]
+custom_minimum_size = Vector2(44, 36)
+layout_mode = 2
+text = " "
+modulate = Color(0.243, 0.153, 0.137, 1)
+metadata/paint_hex = "#3e2723"
+
+[node name="PaintBtn_4" type="Button" parent="CanvasLayer/Root/BottomPanel/VBox/PaintRow"]
+custom_minimum_size = Vector2(44, 36)
+layout_mode = 2
+text = " "
+modulate = Color(0.475, 0.333, 0.282, 1)
+metadata/paint_hex = "#795548"
+
+[node name="PaintBtn_5" type="Button" parent="CanvasLayer/Root/BottomPanel/VBox/PaintRow"]
+custom_minimum_size = Vector2(44, 36)
+layout_mode = 2
+text = " "
+modulate = Color(0.843, 0.800, 0.784, 1)
+metadata/paint_hex = "#d7ccc8"
+
+[node name="StartPlayBtn" type="Button" parent="CanvasLayer/Root/BottomPanel/VBox"]
+custom_minimum_size = Vector2(0, 50)
+layout_mode = 2
+text = "▶ انطلاق للعالم المفتوح"
+modulate = Color(0.545, 0.271, 0.075, 1)

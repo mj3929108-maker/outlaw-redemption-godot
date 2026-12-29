@@ -1,0 +1,161 @@
+[gd_scene load_steps=5 format=3 uid="uid://omnivehicle4"]
+
+[ext_resource type="Script" path="res://scripts/vehicle_physics.gd" id="1_veh"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_chassis"]
+size = Vector3(2.05, 1.35, 4.65)
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_sand"]
+emission_shape = 1
+emission_sphere_radius = 0.35
+direction = Vector3(0, 0.65, -1)
+spread = 32.0
+initial_velocity_min = 3.5
+initial_velocity_max = 8.0
+color = Color(0.84, 0.69, 0.44, 0.85)
+
+[node name="Vehicle" type="VehicleBody3D"]
+mass = 600.0
+collision_layer = 4
+collision_mask = 7
+script = ExtResource("1_veh")
+max_engine_force = 4200.0
+sand_sink_ratio = 0.15
+asphalt_grip = 0.80
+sand_grip = 0.60
+suspension_stiffness = 42.0
+suspension_travel = 0.34
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.05, 0)
+shape = SubResource("BoxShape3D_chassis")
+
+[node name="GLBModelRoot" type="Node3D" parent="."]
+metadata/expected_asset_glb = "res://assets/models/vehicle_hero.glb"
+metadata/auto_align_ground_y = 0.0
+metadata/anti_cube_protocol = true
+
+[node name="DoorLeftPivot" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.0, 1.0, 0.7)
+
+[node name="DoorRightPivot" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.0, 1.0, 0.7)
+
+[node name="HoodPivot" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.32, 1.15)
+
+[node name="WinchRay" type="RayCast3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.75, 2.35)
+target_position = Vector3(0, 0, 18)
+
+[node name="WheelFL" type="VehicleWheel3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.96, 0.48, 1.48)
+use_as_traction = true
+use_as_steering = true
+wheel_radius = 0.44
+wheel_rest_length = 0.34
+wheel_friction_slip = 0.80
+suspension_stiffness = 42.0
+
+[node name="WheelFR" type="VehicleWheel3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.96, 0.48, 1.48)
+use_as_traction = true
+use_as_steering = true
+wheel_radius = 0.44
+wheel_rest_length = 0.34
+wheel_friction_slip = 0.80
+suspension_stiffness = 42.0
+
+[node name="WheelRL" type="VehicleWheel3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.96, 0.48, -1.42)
+use_as_traction = true
+wheel_radius = 0.44
+wheel_rest_length = 0.34
+wheel_friction_slip = 0.80
+suspension_stiffness = 42.0
+
+[node name="WheelRR" type="VehicleWheel3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.96, 0.48, -1.42)
+use_as_traction = true
+wheel_radius = 0.44
+wheel_rest_length = 0.34
+wheel_friction_slip = 0.80
+suspension_stiffness = 42.0
+
+[node name="SandSprayParticles" type="GPUParticles3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.25, -1.6)
+emitting = false
+amount = 96
+lifetime = 0.85
+process_material = SubResource("ParticleProcessMaterial_sand")
+
+[node name="HeadlightL" type="SpotLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.74, 0.88, 2.25)
+light_color = Color(1.0, 0.96, 0.84, 1.0)
+light_energy = 4.5
+spot_range = 100.0
+spot_angle = 36.0
+visible = false
+
+[node name="HeadlightR" type="SpotLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.74, 0.88, 2.25)
+light_color = Color(1.0, 0.96, 0.84, 1.0)
+light_energy = 4.5
+spot_range = 100.0
+spot_angle = 36.0
+visible = false
+
+[node name="BrakeLights" type="OmniLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.92, -2.28)
+light_color = Color(1.0, 0.12, 0.16, 1.0)
+light_energy = 2.4
+omni_range = 5.5
+visible = false
+
+[node name="ReverseLights" type="OmniLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.84, -2.28)
+light_color = Color(0.96, 0.98, 1.0, 1.0)
+light_energy = 1.9
+omni_range = 6.0
+visible = false
+
+[node name="BlinkerL" type="OmniLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.92, 0.86, 2.15)
+light_color = Color(1.0, 0.65, 0.0, 1.0)
+light_energy = 2.0
+omni_range = 3.5
+visible = false
+
+[node name="BlinkerR" type="OmniLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.92, 0.86, 2.15)
+light_color = Color(1.0, 0.65, 0.0, 1.0)
+light_energy = 2.0
+omni_range = 3.5
+visible = false
+
+[node name="DriverSeatAnchor" type="Marker3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.38, 0.85, 0.15)
+
+[node name="InteriorCamera" type="Camera3D" parent="DriverSeatAnchor"]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 0, 0.52, -0.08)
+fov = 76.0
+
+[node name="EngineAudio" type="AudioStreamPlayer3D" parent="."]
+max_distance = 65.0
+
+[node name="TurboAudio" type="AudioStreamPlayer3D" parent="."]
+max_distance = 50.0
+
+[node name="SkidAudio" type="AudioStreamPlayer3D" parent="."]
+max_distance = 45.0
+
+[node name="ChaseCameraPivot" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.2, 0)
+
+[node name="ChaseSpringArm" type="SpringArm3D" parent="ChaseCameraPivot"]
+spring_length = 8.4
+margin = 0.45
+
+[node name="ChaseCamera" type="Camera3D" parent="ChaseCameraPivot/ChaseSpringArm"]
+transform = Transform3D(-1, 0, 0, 0, 0.96, 0.28, 0, 0.28, -0.96, 0, 0, 0)
+fov = 72.0

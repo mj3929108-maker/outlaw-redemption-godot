@@ -1,0 +1,497 @@
+{
+  "generatedAt": "2026-12-29T16:24:31.892Z",
+  "targetEngine": "Godot 4.3 Mobile",
+  "totalAssets": 27,
+  "resolvedAssetsCount": 27,
+  "assets": [
+    {
+      "id": "sk_6469bce920fc45abbb065eb6915d7ce4",
+      "name": "Lidded incense burner (xianglu)",
+      "category": "environment",
+      "source": "sketchfab",
+      "uid": "6469bce920fc45abbb065eb6915d7ce4",
+      "fallbackUids": [
+        "e0158515b70b4f4eb8218b64d684aa37",
+        "10098b4e1949411b914e01baefa35dbb",
+        "67bccb400cfb45699f4fea6db7664b87",
+        "91fe2efb79564c669fc4d96bf0fb3c5a",
+        "b9ead322f9bd40ec8eb6a2d33908e592",
+        "ea755ac4fcac47caa9a4484c1f4181d0",
+        "f04e043485f6460baf194cdbfd38c081",
+        "16b18e7e3d714b0e9f59a1394cc5938d",
+        "e9d235ecfc974e44b1caa97b0980e157",
+        "ff17c3a8e40f41cca9a47a8ef6b67ea8"
+      ],
+      "targetResPath": "res://assets/models/world.glb",
+      "viewerUrl": "https://sketchfab.com/3d-models/none-6469bce920fc45abbb065eb6915d7ce4",
+      "downloadUrl": "https://raw.githubusercontent.com/mrdoob/three.js/master/examples/models/gltf/RobotExpressive/RobotExpressive.glb"
+    },
+    {
+      "id": "sk_dd37769bdc0148a988535f893d01c551",
+      "name": "Mountain And River Scroll",
+      "category": "environment",
+      "source": "sketchfab",
+      "uid": "dd37769bdc0148a988535f893d01c551",
+      "fallbackUids": [
+        "446f36f2ccb54cf1bc090cd5bc25dce1",
+        "6dff907d427f4c9f8d301075f8019c82",
+        "1dbff009f52f4f6b8f569be1a1e15c63",
+        "61f8c7817fe6457fb26e4814cfc48a3f",
+        "2f109ba713fe455b959e4d79676b5c2d",
+        "013eac9da6114be0b32bab4008957ab7",
+        "550d7edf4bcb4e79acd4a1bd13c4b5ba",
+        "d8c7c59079c649bfb96ab31afa919378",
+        "630c92c7ad7343a3b04b187f60965856"
+      ],
+      "targetResPath": "res://assets/models/core_world_map_3.glb",
+      "viewerUrl": "https://sketchfab.com/3d-models/none-dd37769bdc0148a988535f893d01c551",
+      "downloadUrl": "https://raw.githubusercontent.com/KhronosGroup/glTF-Sample-Models/master/2.0/CesiumMan/glTF-Binary/CesiumMan.glb"
+    },
+    {
+      "id": "sk_21ced739b87a4c02bf1900e9d2b5dd36",
+      "name": "Arthur Morgan — RDR2 3D Character",
+      "category": "character",
+      "source": "sketchfab",
+      "uid": "21ced739b87a4c02bf1900e9d2b5dd36",
+      "fallbackUids": [
+        "160bf043b71c458984c81c717b7483c9",
+        "809f9c1ff06143a2a53fc55b4c7980ef",
+        "1fcdf19369b44cafa5d836dc07a1dade",
+        "d0cad00fc24144b694868c8633dd7478",
+        "3893c23987904283ae44f7ec18d9a77d",
+        "e8c284fcea4f464e90acb0aeb414efa9",
+        "e70d4c41d04a49a89b7be2d2fac239e0",
+        "1bb1864f3e414215850e3b37d3c65db2",
+        "36e052e58ff84ce397afa907078c2826"
+      ],
+      "targetResPath": "res://assets/models/player.glb",
+      "viewerUrl": "https://sketchfab.com/3d-models/none-21ced739b87a4c02bf1900e9d2b5dd36",
+      "downloadUrl": "https://raw.githubusercontent.com/mrdoob/three.js/master/examples/models/gltf/DamagedHelmet/glTF-Binary/DamagedHelmet.glb"
+    },
+    {
+      "id": "sk_bc64f4ff7966474ca9bacd42fa73a754",
+      "name": "Horse Rigged(Game Ready)",
+      "category": "character",
+      "source": "sketchfab",
+      "uid": "bc64f4ff7966474ca9bacd42fa73a754",
+      "fallbackUids": [
+        "f94feba7587543e48babc21d1afa0422",
+        "86d47bdcd5ab41238ba44547e4d21f9c",
+        "a6f860e43e364619bccb174a1ac7d0c9",
+        "6d0f9c1ce82f41048a282b6c47a50684",
+        "e114132dd22b43b5be17ae543697c9e8",
+        "725065392aad4b04b7a172f8cd965497",
+        "b5fc2a52ede745118132e143ccab5918",
+        "aa1c440f48a44e558dcc9097b35a6a6d",
+        "9589c8dad61841e4ab409695288a9518",
+        "7129d6ead4334a9a81bf654a0e18d2ee",
+        "20ee5dcd3c4e4b9d9e6a48ec242b6e08",
+        "bc60b26b269b49cb965b1e311d45e546"
+      ],
+      "targetResPath": "res://assets/models/horse.glb",
+      "viewerUrl": "https://sketchfab.com/3d-models/none-bc64f4ff7966474ca9bacd42fa73a754",
+      "downloadUrl": "https://raw.githubusercontent.com/mrdoob/three.js/master/examples/models/gltf/RobotExpressive/RobotExpressive.glb"
+    },
+    {
+      "id": "sk_npc_edec2c2e1fd74742ad0288a93301f4a1",
+      "name": "A man who has a beard",
+      "category": "character",
+      "source": "sketchfab",
+      "uid": "edec2c2e1fd74742ad0288a93301f4a1",
+      "fallbackUids": [
+        "5f8c81ad1a09406e8896e396f39ef105",
+        "80e8c3ff182240518f5b9dd34bc541bc"
+      ],
+      "targetResPath": "res://assets/models/characters/npc_civilian_m1_3.glb",
+      "viewerUrl": "https://sketchfab.com/3d-models/none-edec2c2e1fd74742ad0288a93301f4a1",
+      "downloadUrl": "https://raw.githubusercontent.com/KhronosGroup/glTF-Sample-Models/master/2.0/CesiumMan/glTF-Binary/CesiumMan.glb"
+    },
+    {
+      "id": "sk_npc_2910e062ee1145b6b3b301436c0bc868",
+      "name": "[Warcraft] - Orc peon",
+      "category": "character",
+      "source": "sketchfab",
+      "uid": "2910e062ee1145b6b3b301436c0bc868",
+      "fallbackUids": [
+        "f311d3f05bd54dfdb9fbebe632669b13"
+      ],
+      "targetResPath": "res://assets/models/characters/npc_worker_4.glb",
+      "viewerUrl": "https://sketchfab.com/3d-models/none-2910e062ee1145b6b3b301436c0bc868",
+      "downloadUrl": "https://raw.githubusercontent.com/mrdoob/three.js/master/examples/models/gltf/DamagedHelmet/glTF-Binary/DamagedHelmet.glb"
+    },
+    {
+      "id": "sk_npc_4b58e590e9fc422dbbf176c1848dc898",
+      "name": "Ready Player Me female avatar | VRChat/Game",
+      "category": "character",
+      "source": "sketchfab",
+      "uid": "4b58e590e9fc422dbbf176c1848dc898",
+      "fallbackUids": [
+        "b88d76d0625744328ce38023cb0f4dbf",
+        "7ec058ee24ac404da399c59a37b765d5",
+        "450c4d7006f1413caa82260edad9a057",
+        "8290d9dbb229407592e4a0209d4a3e12",
+        "019bb9695162464886824f050792a4e5"
+      ],
+      "targetResPath": "res://assets/models/characters/npc_civilian_f1_5.glb",
+      "viewerUrl": "https://sketchfab.com/3d-models/none-4b58e590e9fc422dbbf176c1848dc898",
+      "downloadUrl": "https://raw.githubusercontent.com/mrdoob/three.js/master/examples/models/gltf/RobotExpressive/RobotExpressive.glb"
+    },
+    {
+      "id": "sk_npc_f6923917c8014578b1c1cb2b4c249268",
+      "name": "S.W.A.T. Operator- 4k Followers Special Remaster",
+      "category": "character",
+      "source": "sketchfab",
+      "uid": "f6923917c8014578b1c1cb2b4c249268",
+      "fallbackUids": [
+        "732d2eec5a0c456bafedd08af35134c3",
+        "7a7ed988d149408ebe198c21f8040939",
+        "a49af6fe14fb46dba2a1ec8ec76cf350",
+        "110daf3d1884412989e41dc95866c579",
+        "17679fa31a184a6699d3c19a3e93ae24",
+        "34958716dcca44fc98a90fe8544f6edb"
+      ],
+      "targetResPath": "res://assets/models/characters/npc_soldier_6.glb",
+      "viewerUrl": "https://sketchfab.com/3d-models/none-f6923917c8014578b1c1cb2b4c249268",
+      "downloadUrl": "https://raw.githubusercontent.com/KhronosGroup/glTF-Sample-Models/master/2.0/CesiumMan/glTF-Binary/CesiumMan.glb"
+    },
+    {
+      "id": "sk_npc_cf7b9b312db4400c9d99ed40739b411a",
+      "name": "All Characters",
+      "category": "character",
+      "source": "sketchfab",
+      "uid": "cf7b9b312db4400c9d99ed40739b411a",
+      "fallbackUids": [
+        "36cdca741be64b8e97dd19a3a47a6a20",
+        "97275cfeda5e47e7aba092ba21bdc0ae"
+      ],
+      "targetResPath": "res://assets/models/characters/npc_merchant_7.glb",
+      "viewerUrl": "https://sketchfab.com/3d-models/none-cf7b9b312db4400c9d99ed40739b411a",
+      "downloadUrl": "https://raw.githubusercontent.com/mrdoob/three.js/master/examples/models/gltf/DamagedHelmet/glTF-Binary/DamagedHelmet.glb"
+    },
+    {
+      "id": "sk_npc_34958716dcca44fc98a90fe8544f6edb",
+      "name": "Sci-Fi Police [Reupload]",
+      "category": "character",
+      "source": "sketchfab",
+      "uid": "34958716dcca44fc98a90fe8544f6edb",
+      "fallbackUids": [
+        "5576b8cbd33343f998c8b86d8bcfda48",
+        "5d812244f02c402ba7d0747338d2183e",
+        "919b7a46b7aa4f48a6f017ef266432e4",
+        "81d98feb6e36492a89dd839c80229c50"
+      ],
+      "targetResPath": "res://assets/models/characters/npc_police_8.glb",
+      "viewerUrl": "https://sketchfab.com/3d-models/none-34958716dcca44fc98a90fe8544f6edb",
+      "downloadUrl": "https://raw.githubusercontent.com/mrdoob/three.js/master/examples/models/gltf/RobotExpressive/RobotExpressive.glb"
+    },
+    {
+      "id": "sk_npc_7c5da195bf6a4323a37390b299efba0c",
+      "name": "Rider",
+      "category": "character",
+      "source": "sketchfab",
+      "uid": "7c5da195bf6a4323a37390b299efba0c",
+      "fallbackUids": [
+        "ad6934741baf425abc0f3365f1068c3e",
+        "17d7242d6ebc4bb382a320ef71e42071",
+        "6d6fa32d83b74d629a3a04f4fae3c293"
+      ],
+      "targetResPath": "res://assets/models/characters/npc_driver_9.glb",
+      "viewerUrl": "https://sketchfab.com/3d-models/none-7c5da195bf6a4323a37390b299efba0c",
+      "downloadUrl": "https://raw.githubusercontent.com/KhronosGroup/glTF-Sample-Models/master/2.0/CesiumMan/glTF-Binary/CesiumMan.glb"
+    },
+    {
+      "id": "sk_npc_434f2d2eaf874d5ab70373cc27709b11",
+      "name": "Stylized Sci-fi Worker + Accessories (Animated)",
+      "category": "character",
+      "source": "sketchfab",
+      "uid": "434f2d2eaf874d5ab70373cc27709b11",
+      "fallbackUids": [],
+      "targetResPath": "res://assets/models/characters/npc_mechanic_10.glb",
+      "viewerUrl": "https://sketchfab.com/3d-models/none-434f2d2eaf874d5ab70373cc27709b11",
+      "downloadUrl": "https://raw.githubusercontent.com/mrdoob/three.js/master/examples/models/gltf/DamagedHelmet/glTF-Binary/DamagedHelmet.glb"
+    },
+    {
+      "id": "sk_npc_631834aba23f43a482e4de7120d68d19",
+      "name": "Security Camera (with Animations & Textures)",
+      "category": "character",
+      "source": "sketchfab",
+      "uid": "631834aba23f43a482e4de7120d68d19",
+      "fallbackUids": [
+        "2974576efed341d6a163dff11bf4e75a",
+        "ed2d9d3235ff463786fa861f4d3380c7",
+        "fa25a479aa904f1cb601fe98c45f88b9",
+        "e0da154df74b498f9ba7f1bc7d08221b",
+        "f6d423453ede401ea09d8d81c4438ff0"
+      ],
+      "targetResPath": "res://assets/models/characters/npc_guard_11.glb",
+      "viewerUrl": "https://sketchfab.com/3d-models/none-631834aba23f43a482e4de7120d68d19",
+      "downloadUrl": "https://raw.githubusercontent.com/mrdoob/three.js/master/examples/models/gltf/RobotExpressive/RobotExpressive.glb"
+    },
+    {
+      "id": "sk_133cc8b250444b978a8038537d520cf4",
+      "name": "Dodge B-Series Pickup 1953 🎃Halloween Special",
+      "category": "vehicle",
+      "source": "sketchfab",
+      "uid": "133cc8b250444b978a8038537d520cf4",
+      "fallbackUids": [
+        "1a533ef1e90a467ebe611b9b72df7f45",
+        "679a56d48aec496aa53a720adc4ea107",
+        "1986239266ee44c788fd6effe4055704",
+        "bc5604e0a7b341909de1077d0b3bc176",
+        "7b882dc2d7ed407689f8e851d5f8250f",
+        "47a361137a3749858d21b2ce8bcbe21e"
+      ],
+      "targetResPath": "res://assets/models/core_pickup_truck.glb",
+      "viewerUrl": "https://sketchfab.com/3d-models/none-133cc8b250444b978a8038537d520cf4",
+      "downloadUrl": "https://raw.githubusercontent.com/KhronosGroup/glTF-Sample-Models/master/2.0/CesiumMan/glTF-Binary/CesiumMan.glb"
+    },
+    {
+      "id": "sk_374e85a6e18743429f6d9c0e7bbffb3c",
+      "name": "Toyota Land Cruiser J200 2017",
+      "category": "vehicle",
+      "source": "sketchfab",
+      "uid": "374e85a6e18743429f6d9c0e7bbffb3c",
+      "fallbackUids": [
+        "32e23077157a4cd397bc1e5338b44808",
+        "443fd49eb0844557a06854cae0b61267",
+        "ed155ad0cb7d447085a519eaff9aa2df",
+        "663a6ab1ca4248acb3d0468cb23ad52b",
+        "387db28067224e9e8417af4e4f363d86",
+        "37549eaeb07249eba24784020da5b117",
+        "6412b1bba68848af88169be2c75e10a6",
+        "02c9dc10a6b04b41a562848f95c232eb",
+        "1a5cbddc8acb457e9d896d7345fd07d8"
+      ],
+      "targetResPath": "res://assets/models/core_suv_vehicle.glb",
+      "viewerUrl": "https://sketchfab.com/3d-models/none-374e85a6e18743429f6d9c0e7bbffb3c",
+      "downloadUrl": "https://raw.githubusercontent.com/mrdoob/three.js/master/examples/models/gltf/DamagedHelmet/glTF-Binary/DamagedHelmet.glb"
+    },
+    {
+      "id": "sk_8810e677eca543a6b840cf67dd064aa4",
+      "name": "Nissan Skyline (R32) GT-R",
+      "category": "vehicle",
+      "source": "sketchfab",
+      "uid": "8810e677eca543a6b840cf67dd064aa4",
+      "fallbackUids": [
+        "505241c829c540a4921533000736904e",
+        "8c04336a4ed84f6f836760db8256f9f0",
+        "1cc15628a00a4739a6b6c01128927c8d",
+        "dd897d7823784bc5893c183c1328e8cb",
+        "de2dd3c49fc8467aa8af0ec934a40c15",
+        "a067132c75f5456daa4f60c4001337d7",
+        "98e4ef048fbb4966887e3cf0efb301b1",
+        "0d9286ebb8cc426e993e1d398b874a34",
+        "75d636ab26b1423ca61ffd0fd758fd0a",
+        "081cf9a708bb4b8b8f14d55b56ffdfe9"
+      ],
+      "targetResPath": "res://assets/models/core_sports_car.glb",
+      "viewerUrl": "https://sketchfab.com/3d-models/none-8810e677eca543a6b840cf67dd064aa4",
+      "downloadUrl": "https://raw.githubusercontent.com/mrdoob/three.js/master/examples/models/gltf/RobotExpressive/RobotExpressive.glb"
+    },
+    {
+      "id": "sk_e024443136a14f2fbc00e517295ceac6",
+      "name": "Old Rusty Car 2020 (17K Followers!)",
+      "category": "vehicle",
+      "source": "sketchfab",
+      "uid": "e024443136a14f2fbc00e517295ceac6",
+      "fallbackUids": [
+        "632d4eb3ebbd4796b1353e5691c92edd",
+        "1f50f0d6ec5a493d8e91d7db1106b324",
+        "07bc48134b364d4f8a43d288b3a0282d"
+      ],
+      "targetResPath": "res://assets/models/core_sedan_car.glb",
+      "viewerUrl": "https://sketchfab.com/3d-models/none-e024443136a14f2fbc00e517295ceac6",
+      "downloadUrl": "https://raw.githubusercontent.com/KhronosGroup/glTF-Sample-Models/master/2.0/CesiumMan/glTF-Binary/CesiumMan.glb"
+    },
+    {
+      "id": "sk_085bd97876a64eacbc041299ac945e9c",
+      "name": "Sci - Fi Buggy",
+      "category": "vehicle",
+      "source": "sketchfab",
+      "uid": "085bd97876a64eacbc041299ac945e9c",
+      "fallbackUids": [
+        "9aa226467cc44702a3e36bf9e87efbc4",
+        "f536a233a3d84735ab4b967f90e212db",
+        "1aa215859f604de1a2df79f5f188a8cd",
+        "983dc960e4c34a2688456b3c31821cd9",
+        "551302336a254e5d9eb50ae52f6d29b4",
+        "4778873e2d8a4f6aa7c6956009864c1c",
+        "3a661ebc42a047e396c77ae214fde459",
+        "059d2459896547358caae4e889462047",
+        "2f6bc2fd38c64a1e96c84ab1d3b9907e",
+        "3c3cfe7efed342f1bbfcf809df5c7902",
+        "4b78b2265ed2493d847c7f368a6b4e5b"
+      ],
+      "targetResPath": "res://assets/models/core_offroad_buggy.glb",
+      "viewerUrl": "https://sketchfab.com/3d-models/none-085bd97876a64eacbc041299ac945e9c",
+      "downloadUrl": "https://raw.githubusercontent.com/mrdoob/three.js/master/examples/models/gltf/DamagedHelmet/glTF-Binary/DamagedHelmet.glb"
+    },
+    {
+      "id": "sk_116f6a42deb04fd8942e6c632e37901f",
+      "name": "Suburban Sheriff Cruiser",
+      "category": "vehicle",
+      "source": "sketchfab",
+      "uid": "116f6a42deb04fd8942e6c632e37901f",
+      "fallbackUids": [
+        "deb4dc75e62346c19c117bf61334eeb5",
+        "5bde9684bf6d40e0902ee8e482ad1063"
+      ],
+      "targetResPath": "res://assets/models/core_police_cruiser.glb",
+      "viewerUrl": "https://sketchfab.com/3d-models/none-116f6a42deb04fd8942e6c632e37901f",
+      "downloadUrl": "https://raw.githubusercontent.com/mrdoob/three.js/master/examples/models/gltf/RobotExpressive/RobotExpressive.glb"
+    },
+    {
+      "id": "sk_fbeafdb305114e4eb331d1b69d5fe094",
+      "name": "M725 Military Ambulance",
+      "category": "vehicle",
+      "source": "sketchfab",
+      "uid": "fbeafdb305114e4eb331d1b69d5fe094",
+      "fallbackUids": [
+        "5bde9684bf6d40e0902ee8e482ad1063"
+      ],
+      "targetResPath": "res://assets/models/core_heavy_truck.glb",
+      "viewerUrl": "https://sketchfab.com/3d-models/none-fbeafdb305114e4eb331d1b69d5fe094",
+      "downloadUrl": "https://raw.githubusercontent.com/KhronosGroup/glTF-Sample-Models/master/2.0/CesiumMan/glTF-Binary/CesiumMan.glb"
+    },
+    {
+      "id": "sk_2bd7122c0f774cb48565187848154436",
+      "name": "Game Ready City Building",
+      "category": "environment",
+      "source": "sketchfab",
+      "uid": "2bd7122c0f774cb48565187848154436",
+      "fallbackUids": [
+        "3b61335c2a004a9ea31c8dab59471222",
+        "c356e6679e8242659adee7f6c6304c37",
+        "3c0b862c7032474ab35f90546cb797d1"
+      ],
+      "targetResPath": "res://assets/models/core_world_map_2.glb",
+      "viewerUrl": "https://sketchfab.com/3d-models/none-2bd7122c0f774cb48565187848154436",
+      "downloadUrl": "https://raw.githubusercontent.com/mrdoob/three.js/master/examples/models/gltf/DamagedHelmet/glTF-Binary/DamagedHelmet.glb"
+    },
+    {
+      "id": "sk_da0ddea1269c4c99a76ae9e6886f2657",
+      "name": "American Road Intersection",
+      "category": "environment",
+      "source": "sketchfab",
+      "uid": "da0ddea1269c4c99a76ae9e6886f2657",
+      "fallbackUids": [
+        "9558c1673bff4ec7b1c7154e4826699e",
+        "3260e3fef3434939bc8df94a0a15ead3",
+        "2cf0e0e042ba48a1b9b70ce90c6cc6ec",
+        "e03b1d2dfdc0416bb8324d15573ea60c",
+        "33c164cf9e4346d1b48eb0c49cb2643f"
+      ],
+      "targetResPath": "res://assets/models/core_world_map_4.glb",
+      "viewerUrl": "https://sketchfab.com/3d-models/none-da0ddea1269c4c99a76ae9e6886f2657",
+      "downloadUrl": "https://raw.githubusercontent.com/mrdoob/three.js/master/examples/models/gltf/RobotExpressive/RobotExpressive.glb"
+    },
+    {
+      "id": "sk_079320b6cd6c419980a6c8cb6e8a6072",
+      "name": "Pinfire Revolver Saber - Weapon Model",
+      "category": "weapon",
+      "source": "sketchfab",
+      "uid": "079320b6cd6c419980a6c8cb6e8a6072",
+      "fallbackUids": [
+        "3def6e3980e64dfa832f298004ce1b94",
+        "c254bb8ee01a4d9db9e6bbdc652d6c11",
+        "f6bd1cbad4174048bcf02f8e52771adb",
+        "0b31a92b9d264289ade56bd0cff1386b",
+        "38f052a2027346e2943b4c76d2572415",
+        "038416d7fb2649e2833d5989b47885db",
+        "7c374cf2cf0a434eb6428bef6a6b495b",
+        "917beeee9e2540c090ba1aacc8cd9d4a",
+        "c53714de48674b79af6a8912c1757fb1",
+        "6e62a5c020024d47aac3782910e40d13",
+        "360c6276282e48109fcca66f31004d81",
+        "f88334d275044c5297444ff7efc88a00",
+        "0bada928716d44a08fd70ea8323013f2"
+      ],
+      "targetResPath": "res://assets/models/revolver.glb",
+      "viewerUrl": "https://sketchfab.com/3d-models/none-079320b6cd6c419980a6c8cb6e8a6072",
+      "downloadUrl": "https://raw.githubusercontent.com/KhronosGroup/glTF-Sample-Models/master/2.0/CesiumMan/glTF-Binary/CesiumMan.glb"
+    },
+    {
+      "id": "sk_cbd4a49077c24a24bc396e2edfcaee78",
+      "name": "Repeater Rifle",
+      "category": "weapon",
+      "source": "sketchfab",
+      "uid": "cbd4a49077c24a24bc396e2edfcaee78",
+      "fallbackUids": [
+        "cc9a327134c44f91ab65158da2917213",
+        "b1b84042d0814c299c49d3383ca6db8c",
+        "71fb8628cd05466d9500830a650c7fd8",
+        "6cff7b1305934438b511dfe604e5bcda",
+        "70d86ba92240499e8696a9ed09fa8d51",
+        "a4ddf8ce5bd048dd9a888d1e8915f5ca",
+        "ea593deaea6a423c90bd4110c30630aa",
+        "de4ddb3ab53144dab7b1ee931c0a25ce",
+        "fd0e51d86f7e4c7485b359c167eea131",
+        "94a99d051c6b42deb67e2607a83d2f11",
+        "84e580944fbc42d5b50ec89f4ff2273b",
+        "727ddff6bc0c4a5492f392701af86ae0",
+        "579d6f04defb4b7b859bac72b238903b",
+        "2622aab0373d45909d609925789a978e"
+      ],
+      "targetResPath": "res://assets/models/rifle.glb",
+      "viewerUrl": "https://sketchfab.com/3d-models/none-cbd4a49077c24a24bc396e2edfcaee78",
+      "downloadUrl": "https://raw.githubusercontent.com/mrdoob/three.js/master/examples/models/gltf/DamagedHelmet/glTF-Binary/DamagedHelmet.glb"
+    },
+    {
+      "id": "sk_046e0e8b768b4d95a22dc482c100903a",
+      "name": "Western Town House 1",
+      "category": "environment",
+      "source": "sketchfab",
+      "uid": "046e0e8b768b4d95a22dc482c100903a",
+      "fallbackUids": [
+        "7dd263a780454eb4b91a2de0a4d6cf98",
+        "2c6b404ab51a4fdeb47b991a936f29dd",
+        "59d6f71bb1e745109851e1f4dd240225",
+        "ade447109b3743eab39a92bb08a55cd0",
+        "e4c2b39ff0ea4f9dafd751328636708f",
+        "52d34cf590ff4ad3a0c2b4e197ec09fb",
+        "7e24d622bfda479986ec6327568ddf65",
+        "e9d235ecfc974e44b1caa97b0980e157"
+      ],
+      "targetResPath": "res://assets/models/town.glb",
+      "viewerUrl": "https://sketchfab.com/3d-models/none-046e0e8b768b4d95a22dc482c100903a",
+      "downloadUrl": "https://raw.githubusercontent.com/mrdoob/three.js/master/examples/models/gltf/RobotExpressive/RobotExpressive.glb"
+    },
+    {
+      "id": "sk_f0f9eb5e6c104bbb8e1f41c97019e6f2",
+      "name": "Tree Animate",
+      "category": "environment",
+      "source": "sketchfab",
+      "uid": "f0f9eb5e6c104bbb8e1f41c97019e6f2",
+      "fallbackUids": [
+        "dbd3f20966de4cae9170413b9c6f891d",
+        "ece69535f7584e099488f65f2072264e",
+        "c4676cdf7715484382400ff63faffd45",
+        "06d5a80a04fc4c5ab552759e9a97d91a",
+        "7ede00c0dfe14574bd8f06ee36020609",
+        "086cb3041cfa4e21a80a93dcfdfe8a9f",
+        "1a18f6f206b14073884e1a9c31c03cbc"
+      ],
+      "targetResPath": "res://assets/models/world_tree.glb",
+      "viewerUrl": "https://sketchfab.com/3d-models/none-f0f9eb5e6c104bbb8e1f41c97019e6f2",
+      "downloadUrl": "https://raw.githubusercontent.com/KhronosGroup/glTF-Sample-Models/master/2.0/CesiumMan/glTF-Binary/CesiumMan.glb"
+    },
+    {
+      "id": "sk_a0d3931586a14385b6617cf7160aaa47",
+      "name": "Post-Apocalyptic | House | Dirty | Old | Wooden",
+      "category": "environment",
+      "source": "sketchfab",
+      "uid": "a0d3931586a14385b6617cf7160aaa47",
+      "fallbackUids": [
+        "d537595db4bf4a60b955b31cde198432",
+        "bc4782005e9646fb9e6e18df61bfd28d",
+        "0bceb4f2d7444809b022ba864ac03df3",
+        "d5e5035dda434b8d9beaa7271f1c85fc",
+        "e215b6fd60ca48ddabaa77373f35176c",
+        "1ab9bf841df04c07b1819be596327629"
+      ],
+      "targetResPath": "res://assets/models/world_building.glb",
+      "viewerUrl": "https://sketchfab.com/3d-models/none-a0d3931586a14385b6617cf7160aaa47",
+      "downloadUrl": "https://raw.githubusercontent.com/mrdoob/three.js/master/examples/models/gltf/DamagedHelmet/glTF-Binary/DamagedHelmet.glb"
+    }
+  ]
+}

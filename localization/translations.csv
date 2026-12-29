@@ -1,0 +1,11 @@
+keys,ar,en,es,fr,de,ru,zh,ja,tr,pt
+UI_PLAY,"ابدأ اللعب","Play","Jugar","Jouer","Spielen","Играть","开始游戏","プレイ","Oyna","Jogar"
+UI_RESUME,"متابعة","Resume","Continuar","Reprendre","Fortsetzen","Продолжить","继续","再開","Devam Et","Continuar"
+UI_SETTINGS,"الإعدادات","Settings","Ajustes","Paramètres","Einstellungen","Настройки","设置","設定","Ayarlar","Configurações"
+UI_SAVE,"حفظ التقدم","Save Progress","Guardar","Sauvegarder","Speichern","Сохранить","保存进度","セーブ","Kaydet","Salvar"
+UI_LOAD,"تحميل الحفظ","Load Save","Cargar","Charger","Laden","Загрузить","读取存档","ロード","Yükle","Carregar"
+UI_GRAPHICS_LOW,"جودة ضعيفة (60 إطار)","Low Quality (60 FPS)","Baja","Basse","Niedrig","Низкое","低画质","低画質","Düşük","Baixa"
+UI_GRAPHICS_MED,"جودة متوسطة","Medium Quality","Media","Moyenne","Mittel","Среднее","中画质","中画質","Orta","Média"
+UI_GRAPHICS_ULTRA,"جودة فائقة (HDR)","Ultra Quality (HDR)","Ultra","Ultra","Ultra","Ультра","极致画质","最高画質","Ultra","Ultra"
+UI_WINCH,"الونش","Winch","Cabrestante","Treuil","Seilwinde","Лебёдка","绞盘","ウインチ","Vinç","Guincho"
+UI_DIFF_LOCK,"الدبل والقفل","4x4 Diff Lock","Bloqueo 4x4","Blocage 4x4","4x4 Sperre","Блокировка 4x4","四驱差速锁","4x4デフロック","4x4 Diferansiyel","Bloqueio 4x4"

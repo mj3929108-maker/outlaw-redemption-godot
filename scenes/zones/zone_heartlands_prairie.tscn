@@ -1,0 +1,45 @@
+[gd_scene load_steps=4 format=3 uid="uid://omnizone_heartlands_prairie"]
+
+[sub_resource type="StandardMaterial3D" id="Mat_zone_heartlands_prairie"]
+albedo_color = Color(0.24, 0.40, 0.22, 1)
+roughness = 0.88
+
+[sub_resource type="BoxShape3D" id="Shape_zone_heartlands_prairie"]
+size = Vector3(16000, 2.0, 16000)
+
+[sub_resource type="PlaneMesh" id="Mesh_zone_heartlands_prairie"]
+size = Vector2(16000, 16000)
+subdivide_width = 16
+subdivide_depth = 16
+material = SubResource("Mat_zone_heartlands_prairie")
+
+[node name="Zone_heartlands_prairie" type="Node3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6000, 0, 4000)
+metadata/zone_name_ar = "سهول الهارتلاندز"
+metadata/biome = "forest_oasis"
+metadata/danger_level = "safe"
+metadata/landmark_ar = "مزرعة المواشي الكبرى"
+metadata/glb_auto_align_y = 0.0
+
+[node name="GroundBody" type="StaticBody3D" parent="."]
+collision_layer = 1
+collision_mask = 7
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="GroundBody"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1, 0)
+shape = SubResource("Shape_zone_heartlands_prairie")
+
+[node name="GroundMesh" type="MeshInstance3D" parent="GroundBody"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+mesh = SubResource("Mesh_zone_heartlands_prairie")
+
+[node name="LandmarkAnchor" type="Marker3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -18)
+
+[node name="SpawnPoints" type="Node3D" parent="."]
+
+[node name="Spawn_01" type="Marker3D" parent="SpawnPoints"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -18, 0.2, 16)
+
+[node name="Spawn_02" type="Marker3D" parent="SpawnPoints"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 22, 0.2, -14)
